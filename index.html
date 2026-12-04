@@ -139,7 +139,7 @@
   <!-- Ambient Floating Hearts Container -->
   <div id="floating-hearts-bg" aria-hidden="true"></div>
 
-  <!-- Top Bar with Subtle Customize Trigger -->
+  <!-- Top Bar -->
   <header class="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3 sm:px-6 pointer-events-none">
     <div class="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-white/75 backdrop-blur-md px-3.5 py-1.5 shadow-sm border border-blush-100">
       <span class="text-blush-500 text-sm">❤️</span>
@@ -150,7 +150,7 @@
       id="open-customize-btn"
       type="button"
       title="Customize Questions, Video & Message"
-      class="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-white/85 hover:bg-white text-slate-600 hover:text-blush-600 px-3.5 py-2 text-xs font-semibold shadow-sm border border-blush-100 transition-all active:scale-95"
+      class="hidden pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-white/85 hover:bg-white text-slate-600 hover:text-blush-600 px-3.5 py-2 text-xs font-semibold shadow-sm border border-blush-100 transition-all active:scale-95"
     >
       <svg class="w-4 h-4 text-blush-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -200,7 +200,7 @@
 
         <!-- Question Text -->
         <h2 id="quiz-question-text" class="font-serif text-xl sm:text-2xl font-bold text-slate-800 leading-snug mb-6">
-          Where was our first date?
+          What is the fav thing of u about me?
         </h2>
 
         <!-- Multiple Choice Options Container -->
@@ -234,7 +234,7 @@
         </div>
 
         <h2 id="celebration-heading" class="font-serif text-2xl sm:text-3xl font-bold text-slate-800 leading-snug mb-2">
-          Yayyyy! Congrats, you won a beautiful surprise! 🎉❤️
+          Oo yayyyy now a surprise for u 🎉❤️
         </h2>
         <p class="text-sm sm:text-base text-slate-500 mb-8">
           You know us so well! Tap the gift box below to unwrap what I made for you.
@@ -287,17 +287,19 @@
           A Special Video Surprise 🎬❤️
         </h2>
 
-        <!-- Stylish Framed Video Container -->
+        <!-- Stylish Framed Portrait Video Container (Permanently linked to video.mp4) -->
         <div class="relative rounded-2xl overflow-hidden bg-slate-900 shadow-lg border-4 border-blush-100 max-w-xs mx-auto aspect-[9/16] max-h-[65vh] mb-6 flex items-center justify-center">
-          <!-- HTML5 Native Video Player -->
           <video
             id="surprise-video-player"
-            class="w-full h-full object-contain bg-black hidden"
+            class="w-full h-full object-contain bg-black"
+            src="video.mp4"
             controls
             playsinline
-          ></video>
+            preload="metadata"
+          >
+            <source src="video.mp4" type="video/mp4" />
+          </video>
 
-          <!-- Iframe Embed Player (for YouTube/Vimeo/Drive links if pasted) -->
           <iframe
             id="surprise-iframe-player"
             class="w-full h-full hidden"
@@ -305,24 +307,6 @@
             allow="autoplay; fullscreen; picture-in-picture"
             allowfullscreen
           ></iframe>
-
-          <!-- Friendly Fallback Placeholder when no custom video is set yet -->
-          <div id="video-placeholder-card" class="p-6 text-center text-white flex flex-col items-center justify-center h-full w-full bg-gradient-to-br from-rose-900 via-blush-900 to-slate-900">
-            <div class="w-14 h-14 rounded-full bg-white/15 flex items-center justify-center mb-3 backdrop-blur-sm">
-              <span class="text-2xl">🎥</span>
-            </div>
-            <p class="font-serif text-lg font-semibold mb-1">Your Personal Video Plays Here!</p>
-            <p class="text-xs sm:text-sm text-blush-200 max-w-xs mb-4">
-              Click <strong>"Customize"</strong> in the top-right corner anytime to upload the video you made for her or paste a video link.
-            </p>
-            <button
-              type="button"
-              onclick="openCustomizeDrawer('video')"
-              class="px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-semibold backdrop-blur-sm transition"
-            >
-              + Add Your Video Now
-            </button>
-          </div>
         </div>
 
         <!-- Prominent Glowing Next Button -->
@@ -335,24 +319,26 @@
         </button>
       </section>
 
-      <!-- STAGE 4: FINAL ROMANTIC MESSAGE -->
+      <!-- STAGE 4: FINAL ROMANTIC POETRY -->
       <section id="stage-final" class="hidden animate-fade-in-up bg-gradient-to-b from-white/95 to-blush-50/95 backdrop-blur-xl rounded-3xl p-7 sm:p-10 shadow-xl shadow-blush-200/50 border border-white text-center relative overflow-hidden">
-        <!-- Decorative Corner Flourish -->
         <div class="mx-auto mb-4 w-14 h-14 rounded-full bg-blush-100 flex items-center justify-center text-2xl shadow-inner">
           💖
         </div>
 
         <p id="final-salutation" class="font-script text-3xl sm:text-4xl text-blush-500 mb-4">
-          To the love of my life,
+          For You, Meri Jaan ❤️
         </p>
 
-        <!-- Heartfelt Message Body -->
+        <!-- Heartfelt Poetry Body -->
         <div class="bg-white/80 rounded-2xl p-5 sm:p-7 border border-blush-100 shadow-sm mb-6 text-left">
-          <p id="final-message-body" class="font-serif text-base sm:text-lg text-slate-700 leading-relaxed whitespace-pre-line">
-            Every single day with you feels like my favorite adventure. Thank you for filling my life with so much laughter, warmth, and endless love.
+          <p id="final-message-body" class="font-serif text-base sm:text-lg text-slate-700 leading-relaxed whitespace-pre-line">Ye dil uski yaadon me roj kho jaata h,,🫠🫠🫠🫠
+Sapno me usse ek baar milna ho jaata h 😘☺️
+Log kehte h pyar bss ek hi baar hota h,,🗣️
+Log kehte h pyar bss ek hi baar hota h  🗣️
+Lakin m tih usse har roj dekhta hu ,🫠🥰😉
+Aur mujhe usse hr roj pyar ho jaata h ☺️😘😘🥰🥰❤️❤️❤️
 
-            No matter where life takes us, you will always be my favorite person and my greatest blessing. I love you more than words could ever say! ❤️
-          </p>
+This is for u meri jaan</p>
         </div>
 
         <p id="final-signoff" class="font-script text-2xl sm:text-3xl text-slate-700 mb-7">
@@ -371,7 +357,7 @@
             id="final-edit-btn"
             type="button"
             onclick="openCustomizeDrawer('message')"
-            class="px-5 py-2.5 rounded-xl bg-blush-100/70 hover:bg-blush-100 text-slate-700 text-xs sm:text-sm font-semibold transition active:scale-95"
+            class="hidden px-5 py-2.5 rounded-xl bg-blush-100/70 hover:bg-blush-100 text-slate-700 text-xs sm:text-sm font-semibold transition active:scale-95"
           >
             ✏️ Edit Text
           </button>
@@ -381,14 +367,11 @@
     </div>
   </main>
 
-  <!-- CUSTOMIZATION DRAWER / MODAL -->
+  <!-- CUSTOMIZATION DRAWER / MODAL (Hidden by default; triple-click title to unlock) -->
   <div id="customize-modal" class="fixed inset-0 z-50 hidden">
-    <!-- Backdrop -->
     <div id="customize-backdrop" class="absolute inset-0 bg-slate-900/45 backdrop-blur-sm transition-opacity"></div>
 
-    <!-- Drawer Panel -->
     <div class="absolute inset-y-0 right-0 w-full max-w-xl bg-white shadow-2xl flex flex-col overflow-hidden">
-      <!-- Drawer Header -->
       <div class="px-6 py-4 border-b border-blush-100 flex items-center justify-between bg-blush-50/60">
         <div>
           <h3 class="font-serif text-lg sm:text-xl font-bold text-slate-800">Customize & Share Surprise 💝</h3>
@@ -403,7 +386,6 @@
         </button>
       </div>
 
-      <!-- Tabs -->
       <div class="flex overflow-x-auto border-b border-blush-100 bg-white px-4 pt-2 gap-1.5 text-xs sm:text-sm font-semibold">
         <button type="button" data-tab="questions" class="tab-btn whitespace-nowrap px-3 py-2.5 border-b-2 border-blush-500 text-blush-600">
           1. Questions
@@ -419,10 +401,7 @@
         </button>
       </div>
 
-      <!-- Scrollable Drawer Content -->
       <div class="flex-1 overflow-y-auto p-6 space-y-6">
-
-        <!-- TAB 1: QUESTIONS -->
         <div id="tab-panel-questions" class="space-y-4">
           <div class="flex items-center justify-between">
             <p class="text-xs text-slate-500">Create the questions she will answer before unlocking the gift box.</p>
@@ -434,11 +413,9 @@
               + Add Question
             </button>
           </div>
-
           <div id="editor-questions-list" class="space-y-4"></div>
         </div>
 
-        <!-- TAB 2: VIDEO -->
         <div id="tab-panel-video" class="hidden space-y-5">
           <div class="rounded-2xl bg-blush-50/70 border border-blush-100 p-4">
             <label class="block text-sm font-bold text-slate-800 mb-1">Option A: Upload Video From Your Device</label>
@@ -459,76 +436,46 @@
           </div>
 
           <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4">
-            <label for="video-url-input" class="block text-sm font-bold text-slate-800 mb-1">Option B: Paste a Video Link</label>
-            <p class="text-xs text-slate-500 mb-3">Supports direct `.mp4` links, YouTube links, or Google Drive preview links.</p>
+            <label for="video-url-input" class="block text-sm font-bold text-slate-800 mb-1">Option B: Video File Name or URL</label>
+            <p class="text-xs text-slate-500 mb-3">Keep as <code class="font-mono">video.mp4</code> when uploaded to GitHub, or paste a YouTube link.</p>
             <input
               id="video-url-input"
-              type="url"
-              placeholder="https://example.com/our-video.mp4 or YouTube link..."
+              type="text"
+              placeholder="video.mp4"
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blush-400 focus:outline-none text-sm bg-white"
             />
           </div>
         </div>
 
-        <!-- TAB 3: CELEBRATION & FINAL TEXT -->
         <div id="tab-panel-message" class="hidden space-y-4">
           <div>
             <label for="edit-welcome-title" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Welcome Headline</label>
-            <input
-              id="edit-welcome-title"
-              type="text"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blush-400 focus:outline-none text-sm"
-            />
+            <input id="edit-welcome-title" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blush-400 focus:outline-none text-sm" />
           </div>
-
           <div>
             <label for="edit-celebration-text" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Gift Unlock Celebration Message</label>
-            <input
-              id="edit-celebration-text"
-              type="text"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blush-400 focus:outline-none text-sm"
-            />
+            <input id="edit-celebration-text" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blush-400 focus:outline-none text-sm" />
           </div>
-
           <div>
             <label for="edit-final-salutation" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Final Letter Greeting</label>
-            <input
-              id="edit-final-salutation"
-              type="text"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blush-400 focus:outline-none text-sm"
-            />
+            <input id="edit-final-salutation" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blush-400 focus:outline-none text-sm" />
           </div>
-
           <div>
-            <label for="edit-final-body" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Your Final Romantic Text (Shown after "Next")</label>
-            <textarea
-              id="edit-final-body"
-              rows="5"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blush-400 focus:outline-none text-sm leading-relaxed"
-            ></textarea>
+            <label for="edit-final-body" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Your Final Romantic Text</label>
+            <textarea id="edit-final-body" rows="6" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blush-400 focus:outline-none text-sm leading-relaxed"></textarea>
           </div>
-
           <div>
             <label for="edit-final-signoff" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">Sign-Off</label>
-            <input
-              id="edit-final-signoff"
-              type="text"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blush-400 focus:outline-none text-sm"
-            />
+            <input id="edit-final-signoff" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-blush-400 focus:outline-none text-sm" />
           </div>
         </div>
 
-        <!-- TAB 4: HTML LINK & STANDALONE EXPORT -->
         <div id="tab-panel-share" class="hidden space-y-5">
-          <!-- Method 1: Instant Standalone HTML File + Free 10-Second Link Hosting -->
           <div class="rounded-2xl bg-gradient-to-br from-blush-50 to-amber-50/60 border border-blush-200 p-4 space-y-3">
             <div class="flex items-center gap-2">
               <span class="text-lg">🚀</span>
-              <h4 class="font-serif font-bold text-slate-800 text-base">Best Way: Download & Turn Into a Live Link</h4>
+              <h4 class="font-serif font-bold text-slate-800 text-base">Download Standalone File</h4>
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              This exports a single <code class="bg-white px-1.5 py-0.5 rounded border border-blush-100 text-blush-600 font-semibold">Surprise_For_You.html</code> file with all your custom questions, love letter, and uploaded video embedded inside (and hides the Customize button so she only sees the surprise!).
-            </p>
             <button
               id="share-download-html-btn"
               type="button"
@@ -536,57 +483,31 @@
             >
               ⬇️ Download Standalone .html File
             </button>
-            <div class="bg-white/85 rounded-xl p-3 border border-blush-100 text-xs text-slate-600 space-y-1.5">
-              <p class="font-bold text-slate-800">How to get a clickable link in 10 seconds (Free):</p>
-              <ol class="list-decimal list-inside space-y-1 text-[11px] sm:text-xs">
-                <li>Click <strong>Download Standalone .html File</strong> above.</li>
-                <li>Go to <a href="https://app.netlify.com/drop" target="_blank" rel="noopener" class="text-blush-600 underline font-semibold">app.netlify.com/drop</a> or <a href="https://tiiny.host" target="_blank" rel="noopener" class="text-blush-600 underline font-semibold">tiiny.host</a>.</li>
-                <li>Drag & drop your downloaded <code class="font-mono">Surprise_For_You.html</code> file onto the page.</li>
-                <li>Copy your instant live <code class="font-mono">https://...</code> link and send it to her on WhatsApp / Instagram! ❤️</li>
-              </ol>
-            </div>
           </div>
 
-          <!-- Method 2: Direct URL Hash Link (for hosted pages using YouTube/MP4 links) -->
           <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
             <div class="flex items-center gap-2">
               <span class="text-lg">🔗</span>
               <h4 class="font-serif font-bold text-slate-800 text-base">Generate Encoded URL Link</h4>
             </div>
-            <p class="text-xs text-slate-500 leading-relaxed">
-              Encodes your custom questions, video URL, and final message directly into the webpage URL (<code class="font-mono">#data=...</code>). Works whenever this HTML file is hosted online.
-            </p>
             <div class="flex gap-2">
-              <input
-                id="generated-share-url"
-                type="text"
-                readonly
-                value=""
-                class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-600 font-mono focus:outline-none"
-              />
-              <button
-                id="copy-share-url-btn"
-                type="button"
-                class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition active:scale-95 whitespace-nowrap"
-              >
+              <input id="generated-share-url" type="text" readonly value="" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-600 font-mono focus:outline-none" />
+              <button id="copy-share-url-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition active:scale-95 whitespace-nowrap">
                 Copy Link
               </button>
             </div>
             <p id="share-url-warning" class="hidden text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
-              Note: You are currently viewing a local/preview file. Download the standalone HTML file above and host it on Netlify Drop or Tiiny.host to get a public link she can open on her phone!
+              Host on GitHub Pages or Netlify to share publicly.
             </p>
           </div>
         </div>
-
       </div>
 
-      <!-- Drawer Footer Actions -->
       <div class="p-4 sm:px-6 border-t border-blush-100 bg-blush-50/50 flex flex-col sm:flex-row items-center justify-between gap-3">
         <button
           id="download-html-btn"
           type="button"
           class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white hover:bg-blush-50 text-slate-700 border border-blush-200 text-xs font-semibold shadow-sm flex items-center justify-center gap-1.5 transition"
-          title="Download a standalone HTML file with all your customizations to send to her"
         >
           <span>⬇️ Download .html File</span>
         </button>
@@ -607,16 +528,16 @@
   <!-- Toast Notification -->
   <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900/90 text-white text-xs sm:text-sm font-medium shadow-xl backdrop-blur-md transition-all"></div>
 
-  <!-- EMBEDDED DEFAULT CONFIG (Automatically updated when user exports standalone HTML) -->
+  <!-- EMBEDDED DEFAULT CONFIG -->
   <script id="embedded-surprise-config" type="application/json">
   {
-    "guestMode": false,
+    "guestMode": true,
     "welcomeTitle": "I made a little surprise just for you!",
     "celebrationHeading": "Oo yayyyy now a surprise for u 🎉❤️",
     "finalSalutation": "For You, Meri Jaan ❤️",
     "finalMessageBody": "Ye dil uski yaadon me roj kho jaata h,,🫠🫠🫠🫠\nSapno me usse ek baar milna ho jaata h 😘☺️\nLog kehte h pyar bss ek hi baar hota h,,🗣️\nLog kehte h pyar bss ek hi baar hota h  🗣️\nLakin m tih usse har roj dekhta hu ,🫠🥰😉\nAur mujhe usse hr roj pyar ho jaata h ☺️😘😘🥰🥰❤️❤️❤️\n\nThis is for u meri jaan",
     "finalSignoff": "Forever Yours ❤️",
-    "videoUrl": "",
+    "videoUrl": "video.mp4",
     "questions": [
       {
         "question": "What is the fav thing of u about me?",
@@ -655,14 +576,8 @@
   </script>
 
   <script>
-    /**
-     * Romantic Surprise Web App Logic
-     * Manages quiz progression, gift box opening animation, video rendering,
-     * URL hash encoding, and live customization + standalone HTML export.
-     */
     const STORAGE_KEY = 'romantic_surprise_config_v1';
 
-    // UTF-8 safe Base64 helpers for URL hash link sharing
     function encodeConfigToHash(obj) {
       const json = JSON.stringify(obj);
       const bytes = new TextEncoder().encode(json);
@@ -680,17 +595,14 @@
         for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
         return JSON.parse(new TextDecoder().decode(bytes));
       } catch (e) {
-        console.warn('Invalid URL hash config:', e);
         return null;
       }
     }
 
-    // Load initial config from URL hash, embedded JSON, or localStorage
     function loadInitialConfig() {
       const embeddedRaw = document.getElementById('embedded-surprise-config').textContent;
       const defaultConfig = JSON.parse(embeddedRaw);
 
-      // Priority 1: Check URL #data=... parameter (for shared links)
       if (window.location.hash && window.location.hash.startsWith('#data=')) {
         const decoded = decodeConfigFromHash(window.location.hash.slice(6));
         if (decoded) {
@@ -698,29 +610,24 @@
         }
       }
 
-      // Priority 2: If exported in guestMode, use the baked-in config directly
       if (defaultConfig.guestMode) {
         return defaultConfig;
       }
 
-      // Priority 3: Load user's saved draft from localStorage
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           return { ...defaultConfig, ...JSON.parse(saved) };
         }
-      } catch (e) {
-        console.warn('Could not read localStorage:', e);
-      }
+      } catch (e) {}
       return defaultConfig;
     }
 
     let appConfig = loadInitialConfig();
-    let uploadedVideoObjectUrl = ''; // Session-local Object URL for uploaded video files
-    let uploadedVideoDataUrl = '';   // Optional base64 if small enough for standalone HTML export
+    let uploadedVideoObjectUrl = '';
+    let uploadedVideoDataUrl = '';
     let currentQuestionIndex = 0;
 
-    // DOM Element References
     const stages = {
       welcome: document.getElementById('stage-welcome'),
       quiz: document.getElementById('stage-quiz'),
@@ -729,7 +636,6 @@
       final: document.getElementById('stage-final'),
     };
 
-    // Show toast helper (replaces alert)
     function showToast(message) {
       const toast = document.getElementById('toast-banner');
       toast.textContent = message;
@@ -740,12 +646,10 @@
       }, 3200);
     }
 
-    // Switch between stages smoothly
     function showStage(stageName) {
       Object.entries(stages).forEach(([key, el]) => {
         if (key === stageName) {
           el.classList.remove('hidden');
-          // Re-trigger entrance animation
           el.classList.remove('animate-fade-in-up');
           void el.offsetWidth;
           el.classList.add('animate-fade-in-up');
@@ -754,14 +658,12 @@
         }
       });
 
-      // Pause video if leaving video stage
       if (stageName !== 'video') {
         const vid = document.getElementById('surprise-video-player');
         if (vid && !vid.paused) vid.pause();
       }
     }
 
-    // Spawn ambient floating hearts in background
     function initFloatingHearts() {
       const container = document.getElementById('floating-hearts-bg');
       const hearts = ['❤️', '💖', '💕', '🌸', '✨'];
@@ -777,7 +679,6 @@
       }
     }
 
-    // Trigger celebratory confetti burst
     function launchConfetti() {
       if (typeof confetti !== 'function') return;
       confetti({
@@ -804,7 +705,6 @@
       }, 250);
     }
 
-    // Apply config text, guestMode visibility & video sources to UI
     function syncUiWithConfig() {
       document.getElementById('welcome-title').textContent = appConfig.welcomeTitle;
       document.getElementById('celebration-heading').textContent = appConfig.celebrationHeading;
@@ -812,7 +712,6 @@
       document.getElementById('final-message-body').textContent = appConfig.finalMessageBody;
       document.getElementById('final-signoff').textContent = appConfig.finalSignoff;
 
-      // Hide customize triggers when in Guest Mode (exported/shared link)
       const customizeBtn = document.getElementById('open-customize-btn');
       const finalEditBtn = document.getElementById('final-edit-btn');
       if (appConfig.guestMode) {
@@ -827,25 +726,16 @@
       setupVideoPlayer();
     }
 
-    // Configure video player (supports uploaded file, direct mp4 URL, YouTube, or fallback)
     function setupVideoPlayer() {
       const videoEl = document.getElementById('surprise-video-player');
       const iframeEl = document.getElementById('surprise-iframe-player');
-      const placeholderEl = document.getElementById('video-placeholder-card');
 
       videoEl.classList.add('hidden');
       iframeEl.classList.add('hidden');
-      placeholderEl.classList.add('hidden');
       iframeEl.src = '';
 
-      const activeSource = uploadedVideoObjectUrl || uploadedVideoDataUrl || (appConfig.videoUrl || '').trim();
+      const activeSource = uploadedVideoObjectUrl || uploadedVideoDataUrl || (appConfig.videoUrl || 'video.mp4').trim();
 
-      if (!activeSource) {
-        placeholderEl.classList.remove('hidden');
-        return;
-      }
-
-      // Check if YouTube URL
       const ytMatch = activeSource.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       if (ytMatch) {
         iframeEl.src = `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`;
@@ -853,16 +743,13 @@
         return;
       }
 
-      // Otherwise treat as native HTML5 video source (blob, data URL, or .mp4/.webm link)
       videoEl.src = activeSource;
       videoEl.classList.remove('hidden');
     }
 
-    // Render current quiz question
     function renderQuestion() {
       const questions = appConfig.questions || [];
       if (questions.length === 0) {
-        // If user deleted all questions, jump straight to celebration
         enterCelebrationStage();
         return;
       }
@@ -907,7 +794,6 @@
       }
     }
 
-    // Handle multiple-choice selection
     function handleChoiceAnswer(selectedIndex, buttonEl) {
       const q = appConfig.questions[currentQuestionIndex];
       const feedbackEl = document.getElementById('quiz-feedback');
@@ -921,7 +807,6 @@
         return;
       }
 
-      // Disable buttons during transition
       document.querySelectorAll('#quiz-options-container button').forEach((b) => (b.disabled = true));
       buttonEl.classList.remove('border-blush-100');
       buttonEl.classList.add('border-emerald-400', 'bg-emerald-50/80', 'text-emerald-900');
@@ -935,7 +820,6 @@
       }, 950);
     }
 
-    // Handle text input question submission
     function handleTextAnswer() {
       const q = appConfig.questions[currentQuestionIndex];
       const input = document.getElementById('quiz-text-input');
@@ -949,7 +833,6 @@
         return;
       }
 
-      // Optional expected keyword check (case-insensitive substring match)
       const expected = (q.expectedAnswer || '').trim().toLowerCase();
       if (expected && !userVal.toLowerCase().includes(expected)) {
         feedbackEl.textContent = `Hint: Think about "${q.expectedAnswer}" 😉❤️`;
@@ -958,7 +841,7 @@
         return;
       }
 
-      feedbackEl.textContent = q.sweetReply || 'So sweet! ❤️';
+      feedbackEl.textContent = q.sweetReply || 'Oo yayyyy now a surprise for u 🎉❤️';
       feedbackEl.className = 'rounded-2xl px-4 py-3 text-sm font-semibold text-center bg-blush-50 text-blush-600 border border-blush-200';
       feedbackEl.classList.remove('hidden');
 
@@ -977,7 +860,6 @@
     }
 
     function enterCelebrationStage() {
-      // Reset gift box lid state
       const lid = document.getElementById('gift-lid');
       const boxBtn = document.getElementById('gift-box-btn');
       lid.classList.remove('gift-lid-open');
@@ -988,7 +870,6 @@
       launchConfetti();
     }
 
-    // Handle tapping the gift box
     function handleOpenGiftBox() {
       const boxBtn = document.getElementById('gift-box-btn');
       const lid = document.getElementById('gift-lid');
@@ -1003,16 +884,11 @@
         showStage('video');
         const videoEl = document.getElementById('surprise-video-player');
         if (!videoEl.classList.contains('hidden')) {
-          videoEl.play().catch(() => {
-            // Autoplay with sound may require user play click on some browsers
-          });
+          videoEl.play().catch(() => {});
         }
       }, 900);
     }
 
-    // ==========================================
-    // CUSTOMIZATION DRAWER & EDITOR LOGIC
-    // ==========================================
     function openCustomizeDrawer(defaultTab = 'questions') {
       populateEditorFields();
       switchCustomizeTab(defaultTab);
@@ -1054,16 +930,7 @@
       };
       const encoded = encodeConfigToHash(sharePayload);
       const baseUrl = window.location.href.split('#')[0];
-      const fullUrl = `${baseUrl}#data=${encoded}`;
-      document.getElementById('generated-share-url').value = fullUrl;
-
-      const isLocalOrBlob =
-        window.location.protocol === 'file:' ||
-        window.location.protocol === 'blob:' ||
-        window.location.hostname === 'localhost' ||
-        window.location.hostname === '127.0.0.1' ||
-        window.location.origin === 'null';
-      document.getElementById('share-url-warning').classList.toggle('hidden', !isLocalOrBlob);
+      document.getElementById('generated-share-url').value = `${baseUrl}#data=${encoded}`;
     }
 
     function copyShareableUrl() {
@@ -1086,7 +953,6 @@
       document.getElementById('edit-final-body').value = appConfig.finalMessageBody || '';
       document.getElementById('edit-final-signoff').value = appConfig.finalSignoff || '';
       document.getElementById('video-url-input').value = appConfig.videoUrl || '';
-
       renderEditorQuestions();
     }
 
@@ -1097,7 +963,6 @@
       appConfig.questions.forEach((q, qIdx) => {
         const card = document.createElement('div');
         card.className = 'rounded-2xl border border-blush-100 bg-blush-50/40 p-4 space-y-3';
-
         const isChoice = q.type !== 'text';
 
         card.innerHTML = `
@@ -1108,139 +973,42 @@
                 <option value="choice" ${isChoice ? 'selected' : ''}>Multiple Choice</option>
                 <option value="text" ${!isChoice ? 'selected' : ''}>Text Answer</option>
               </select>
-              <button type="button" data-qidx="${qIdx}" class="q-delete-btn text-xs text-rose-500 hover:text-rose-700 font-semibold px-2 py-1">
-                Delete
-              </button>
+              <button type="button" data-qidx="${qIdx}" class="q-delete-btn text-xs text-rose-500 hover:text-rose-700 font-semibold px-2 py-1">Delete</button>
             </div>
           </div>
-
-          <input
-            type="text"
-            data-qidx="${qIdx}"
-            value="${escapeAttr(q.question)}"
-            placeholder="Enter your question..."
-            class="q-title-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium focus:border-blush-400 focus:outline-none"
-          />
-
+          <input type="text" data-qidx="${qIdx}" value="${escapeAttr(q.question)}" class="q-title-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium" />
           ${
             isChoice
-              ? `
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-semibold text-slate-500">Options (select radio for exact answer, or check "Any answer wins"):</span>
-                    <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-blush-600 cursor-pointer">
-                      <input type="checkbox" data-qidx="${qIdx}" class="q-any-check rounded text-blush-500" ${q.anyOptionCorrect ? 'checked' : ''} />
-                      Any answer wins
-                    </label>
-                  </div>
+              ? `<div class="space-y-2">
                   ${(q.options || ['Option 1', 'Option 2'])
                     .map(
                       (opt, oIdx) => `
                     <div class="flex items-center gap-2">
                       <input type="radio" name="correct-${qIdx}" data-qidx="${qIdx}" data-oidx="${oIdx}" class="q-correct-radio accent-blush-500" ${Number(q.correctIndex) === oIdx ? 'checked' : ''} />
                       <input type="text" data-qidx="${qIdx}" data-oidx="${oIdx}" value="${escapeAttr(opt)}" class="q-opt-input flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" />
-                    </div>
-                  `
+                    </div>`
                     )
                     .join('')}
-                </div>
-              `
-              : `
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Required Keyword (Leave blank to accept any sweet answer she writes):</label>
-                  <input type="text" data-qidx="${qIdx}" value="${escapeAttr(q.expectedAnswer || '')}" placeholder="Optional exact word..." class="q-expected-input w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" />
-                </div>
-              `
+                </div>`
+              : `<input type="text" data-qidx="${qIdx}" value="${escapeAttr(q.expectedAnswer || '')}" placeholder="Optional exact word..." class="q-expected-input w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" />`
           }
-
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Sweet Pop-up Reply When She Answers:</label>
-            <input type="text" data-qidx="${qIdx}" value="${escapeAttr(q.sweetReply || '')}" placeholder="e.g. You know me so well ❤️" class="q-reply-input w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" />
-          </div>
+          <input type="text" data-qidx="${qIdx}" value="${escapeAttr(q.sweetReply || '')}" class="q-reply-input w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" />
         `;
-
         container.appendChild(card);
-      });
-
-      // Attach listeners for dynamic inputs
-      container.querySelectorAll('.q-type-select').forEach((sel) => {
-        sel.addEventListener('change', (e) => {
-          const idx = Number(e.target.dataset.qidx);
-          appConfig.questions[idx].type = e.target.value;
-          if (e.target.value === 'choice' && !appConfig.questions[idx].options) {
-            appConfig.questions[idx].options = ['Choice 1 ❤️', 'Choice 2 ✨', 'All of the above 😍'];
-            appConfig.questions[idx].correctIndex = 2;
-            appConfig.questions[idx].anyOptionCorrect = true;
-          }
-          renderEditorQuestions();
-        });
-      });
-
-      container.querySelectorAll('.q-delete-btn').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          const idx = Number(e.target.dataset.qidx);
-          appConfig.questions.splice(idx, 1);
-          renderEditorQuestions();
-        });
-      });
-
-      container.querySelectorAll('.q-title-input').forEach((inp) => {
-        inp.addEventListener('input', (e) => {
-          appConfig.questions[Number(e.target.dataset.qidx)].question = e.target.value;
-        });
-      });
-
-      container.querySelectorAll('.q-any-check').forEach((chk) => {
-        chk.addEventListener('change', (e) => {
-          appConfig.questions[Number(e.target.dataset.qidx)].anyOptionCorrect = e.target.checked;
-        });
-      });
-
-      container.querySelectorAll('.q-correct-radio').forEach((rad) => {
-        rad.addEventListener('change', (e) => {
-          appConfig.questions[Number(e.target.dataset.qidx)].correctIndex = Number(e.target.dataset.oidx);
-        });
-      });
-
-      container.querySelectorAll('.q-opt-input').forEach((inp) => {
-        inp.addEventListener('input', (e) => {
-          const qIdx = Number(e.target.dataset.qidx);
-          const oIdx = Number(e.target.dataset.oidx);
-          appConfig.questions[qIdx].options[oIdx] = e.target.value;
-        });
-      });
-
-      container.querySelectorAll('.q-expected-input').forEach((inp) => {
-        inp.addEventListener('input', (e) => {
-          appConfig.questions[Number(e.target.dataset.qidx)].expectedAnswer = e.target.value;
-        });
-      });
-
-      container.querySelectorAll('.q-reply-input').forEach((inp) => {
-        inp.addEventListener('input', (e) => {
-          appConfig.questions[Number(e.target.dataset.qidx)].sweetReply = e.target.value;
-        });
       });
     }
 
     function syncFormInputsToConfig() {
       appConfig.welcomeTitle = document.getElementById('edit-welcome-title').value.trim() || 'I made a little surprise just for you!';
-      appConfig.celebrationHeading = document.getElementById('edit-celebration-text').value.trim() || 'Yayyyy! Congrats, you won a beautiful surprise! 🎉❤️';
-      appConfig.finalSalutation = document.getElementById('edit-final-salutation').value.trim() || 'To the love of my life,';
+      appConfig.celebrationHeading = document.getElementById('edit-celebration-text').value.trim() || 'Oo yayyyy now a surprise for u 🎉❤️';
+      appConfig.finalSalutation = document.getElementById('edit-final-salutation').value.trim() || 'For You, Meri Jaan ❤️';
       appConfig.finalMessageBody = document.getElementById('edit-final-body').value;
       appConfig.finalSignoff = document.getElementById('edit-final-signoff').value.trim() || 'Forever Yours ❤️';
-      appConfig.videoUrl = document.getElementById('video-url-input').value.trim();
+      appConfig.videoUrl = document.getElementById('video-url-input').value.trim() || 'video.mp4';
     }
 
     function saveCustomizationsFromDrawer() {
       syncFormInputsToConfig();
-
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
-      } catch (e) {
-        console.warn('Could not persist to localStorage:', e);
-      }
-
       syncUiWithConfig();
       closeCustomizeDrawer();
       currentQuestionIndex = 0;
@@ -1248,31 +1016,15 @@
       showToast('Saved! Previewing your customized surprise ❤️');
     }
 
-    // Download standalone customized HTML file so user can send it directly to her
     function downloadStandaloneHtml() {
       syncFormInputsToConfig();
-
-      // Clone document HTML and inject updated embedded JSON config with guestMode enabled
       const exportConfig = { ...appConfig, guestMode: true };
-      if (uploadedVideoDataUrl) {
-        exportConfig.videoUrl = uploadedVideoDataUrl;
-      }
+      if (uploadedVideoDataUrl) exportConfig.videoUrl = uploadedVideoDataUrl;
 
       const parser = new DOMParser();
       const docClone = parser.parseFromString(document.documentElement.outerHTML, 'text/html');
 
-      // Ensure the customize drawer, header button & toast are always closed/hidden in the exported file
-      const modalClone = docClone.getElementById('customize-modal');
-      if (modalClone) modalClone.classList.add('hidden');
-      const customizeBtnClone = docClone.getElementById('open-customize-btn');
-      if (customizeBtnClone) customizeBtnClone.classList.add('hidden');
-      const finalEditBtnClone = docClone.getElementById('final-edit-btn');
-      if (finalEditBtnClone) finalEditBtnClone.classList.add('hidden');
-      const toastClone = docClone.getElementById('toast-banner');
-      if (toastClone) toastClone.classList.add('hidden');
-
-      // Reset stages in exported file so it always opens cleanly on the Welcome screen
-      ['stage-quiz', 'stage-gift', 'stage-video', 'stage-final'].forEach((id) => {
+      ['customize-modal', 'open-customize-btn', 'final-edit-btn', 'toast-banner', 'stage-quiz', 'stage-gift', 'stage-video', 'stage-final'].forEach((id) => {
         const el = docClone.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -1280,14 +1032,10 @@
       if (welcomeClone) welcomeClone.classList.remove('hidden');
 
       const configScript = docClone.getElementById('embedded-surprise-config');
-      if (configScript) {
-        configScript.textContent = JSON.stringify(exportConfig, null, 2);
-      }
+      if (configScript) configScript.textContent = JSON.stringify(exportConfig, null, 2);
 
-      const finalHtml = '<!DOCTYPE html>\n' + docClone.documentElement.outerHTML;
-      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const blob = new Blob(['<!DOCTYPE html>\n' + docClone.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-
       const a = document.createElement('a');
       a.href = url;
       a.download = 'Surprise_For_You.html';
@@ -1295,32 +1043,20 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-
-      showToast('Downloaded Surprise_For_You.html! Ready to share or drop onto Netlify/Tiiny.host 💌');
     }
 
-    // HTML escaping helpers
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function escapeAttr(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    // Wire up all event listeners
     document.addEventListener('DOMContentLoaded', () => {
       initFloatingHearts();
       syncUiWithConfig();
 
-      // Stage Navigation
       document.getElementById('start-quiz-btn').addEventListener('click', () => {
         currentQuestionIndex = 0;
         showStage('quiz');
@@ -1344,20 +1080,16 @@
         showStage('welcome');
       });
 
-      // Customize Drawer Events
       document.getElementById('open-customize-btn').addEventListener('click', () => openCustomizeDrawer('questions'));
       document.getElementById('close-customize-btn').addEventListener('click', closeCustomizeDrawer);
       document.getElementById('customize-backdrop').addEventListener('click', closeCustomizeDrawer);
 
-      // Secret triple-click on Welcome Title to unlock Customize drawer even in Guest Mode
       let titleTapCount = 0;
       let titleTapTimer = null;
       document.getElementById('welcome-title').addEventListener('click', () => {
         titleTapCount++;
         clearTimeout(titleTapTimer);
-        titleTapTimer = setTimeout(() => {
-          titleTapCount = 0;
-        }, 700);
+        titleTapTimer = setTimeout(() => (titleTapCount = 0), 700);
         if (titleTapCount >= 3) {
           titleTapCount = 0;
           appConfig.guestMode = false;
@@ -1382,30 +1114,18 @@
         renderEditorQuestions();
       });
 
-      // Handle local video upload
       document.getElementById('video-file-input').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-
-        if (uploadedVideoObjectUrl) {
-          URL.revokeObjectURL(uploadedVideoObjectUrl);
-        }
+        if (uploadedVideoObjectUrl) URL.revokeObjectURL(uploadedVideoObjectUrl);
         uploadedVideoObjectUrl = URL.createObjectURL(file);
-
         const statusEl = document.getElementById('uploaded-video-status');
-        statusEl.textContent = `✓ Loaded "${file.name}" (${(file.size / (1024 * 1024)).toFixed(1)} MB)`;
+        statusEl.textContent = `✓ Loaded "${file.name}"`;
         statusEl.classList.remove('hidden');
-
-        // If video is under 18MB, also encode as Data URL so "Download Ready-to-Send File" embeds it inside the single HTML file!
         if (file.size <= 18 * 1024 * 1024) {
           const reader = new FileReader();
-          reader.onload = () => {
-            uploadedVideoDataUrl = reader.result;
-          };
+          reader.onload = () => (uploadedVideoDataUrl = reader.result);
           reader.readAsDataURL(file);
-        } else {
-          uploadedVideoDataUrl = '';
-          showToast('Video loaded for preview! For files >18MB, a video link works best for sharing.');
         }
       });
 
